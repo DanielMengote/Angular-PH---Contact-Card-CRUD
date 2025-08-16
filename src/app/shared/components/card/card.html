@@ -1,0 +1,33 @@
+<div class="card bg-base-100 w-90 shadow-sm">
+  <figure>
+    <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" class="object-fit " />
+  </figure>
+  <div class="card-body">
+    <h2 class="card-title text-3xl"> #{{contact.id}} - 
+      {{contact.name}}
+    </h2>
+    <p>
+      <i class="fa-solid fa-phone mx-3"></i>{{contact.phonenumber}}
+    </p>
+    <p>
+      <i class="fa-solid fa-envelope mx-3"></i>{{contact.email}}
+    </p>
+    <div class="card-actions justify-between">
+      <div class="flex flex-row justify-start items-start gap-x-3">
+        <button (click)="onDelete()" class="btn btn-primary bg-red-500 border-red-600 hover:bg-red-600 hover:border-red-600">
+          <i class="fa-regular fa-trash-can"></i>
+        </button>
+
+        <button (click)="onEdit()" class="btn btn-primary bg-blue-500">
+          <i class="fa-regular fa-pen-to-square"></i>
+        </button>
+      </div>
+      <button (click)="onFavourite()" class="btn btn-primary {{contact.favourite ? 'bg-red-600 border-red-600' : 'bg-primary border-primary'}}">
+        <i class="{{contact.favourite ? 'fa-regular fa-xmark' : 'fa-solid fa-bookmark'}}"></i>
+
+        {{contact.favourite ? 'Remove as favourite' : 'Mark as favourite'}}
+
+      </button>
+    </div>
+  </div>
+</div>
